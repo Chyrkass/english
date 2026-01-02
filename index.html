@@ -1,1 +1,697 @@
-
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Английский самостоятельно - Learn English</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f9ff;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            margin-left: 10px;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav li {
+            margin-left: 1.5rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .hero {
+            background-color: #e8f1ff;
+            padding: 3rem 0;
+            text-align: center;
+            border-bottom: 1px solid #d0e1ff;
+        }
+        
+        .hero h2 {
+            font-size: 2.2rem;
+            color: #1e3c72;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 1.5rem;
+            color: #444;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #2a5298;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s, transform 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #1e3c72;
+            transform: translateY(-2px);
+        }
+        
+        .main-content {
+            padding: 3rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            color: #1e3c72;
+            font-size: 1.8rem;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 3px;
+            background-color: #2a5298;
+            margin: 10px auto;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .feature-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.8rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: #2a5298;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: #1e3c72;
+        }
+        
+        .lesson-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 3rem;
+        }
+        
+        .lesson-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+        
+        .lesson-tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            background-color: #f0f5ff;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .lesson-tab.active {
+            background-color: #2a5298;
+            color: white;
+        }
+        
+        .lesson-tab:first-child {
+            border-radius: 5px 0 0 5px;
+        }
+        
+        .lesson-tab:last-child {
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .lesson-content {
+            display: none;
+        }
+        
+        .lesson-content.active {
+            display: block;
+        }
+        
+        .lesson-content h3 {
+            color: #1e3c72;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e8f1ff;
+        }
+        
+        .vocabulary {
+            margin-top: 2rem;
+        }
+        
+        .word-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .word-item {
+            background-color: #f9fbff;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid #2a5298;
+        }
+        
+        .exercise {
+            background-color: #f9fbff;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 1.5rem;
+        }
+        
+        .exercise h4 {
+            margin-bottom: 1rem;
+            color: #1e3c72;
+        }
+        
+        .exercise-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+        
+        .option {
+            padding: 10px;
+            background-color: white;
+            border: 1px solid #d0e1ff;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .option:hover {
+            background-color: #f0f5ff;
+        }
+        
+        .option.correct {
+            background-color: #d4edda;
+            border-color: #c3e6cb;
+        }
+        
+        .option.incorrect {
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+        }
+        
+        .result {
+            margin-top: 1rem;
+            font-weight: 600;
+            padding: 10px;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        .result.correct {
+            background-color: #d4edda;
+            color: #155724;
+            display: block;
+        }
+        
+        .result.incorrect {
+            background-color: #f8d7da;
+            color: #721c24;
+            display: block;
+        }
+        
+        footer {
+            background-color: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .progress-container {
+            margin-top: 2rem;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #e8f1ff;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: #2a5298;
+            width: 0%;
+            transition: width 0.5s;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav li {
+                margin: 0.5rem;
+            }
+            
+            .lesson-nav {
+                flex-direction: column;
+            }
+            
+            .lesson-tab:first-child, .lesson-tab:last-child {
+                border-radius: 5px;
+            }
+            
+            .lesson-tab {
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">🇬🇧</div>
+                    <h1>Английский самостоятельно</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#lessons">Уроки</a></li>
+                        <li><a href="#vocabulary">Словарь</a></li>
+                        <li><a href="#exercises">Упражнения</a></li>
+                        <li><a href="#progress">Прогресс</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="container">
+            <h2>Изучайте английский язык самостоятельно</h2>
+            <p>Интерактивная платформа для изучения английского языка с нуля. Уроки, словарь, упражнения и отслеживание прогресса.</p>
+            <a href="#lessons" class="btn">Начать обучение</a>
+        </div>
+    </section>
+    
+    <section class="main-content">
+        <div class="container">
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>Пошаговые уроки</h3>
+                    <p>Структурированные уроки от начального до продвинутого уровня с понятными объяснениями.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🗣️</div>
+                    <h3>Разговорная практика</h3>
+                    <p>Диалоги и разговорные фразы для развития навыков общения на английском языке.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h3>Интерактивные упражнения</h3>
+                    <p>Практические упражнения для закрепления материала с мгновенной проверкой.</p>
+                </div>
+            </div>
+            
+            <h2 class="section-title" id="lessons">Уроки английского</h2>
+            
+            <div class="lesson-container">
+                <div class="lesson-nav">
+                    <button class="lesson-tab active" data-tab="lesson1">Урок 1: Приветствия</button>
+                    <button class="lesson-tab" data-tab="lesson2">Урок 2: Семья</button>
+                    <button class="lesson-tab" data-tab="lesson3">Урок 3: Еда</button>
+                </div>
+                
+                <div class="lesson-content active" id="lesson1">
+                    <h3>Основные приветствия на английском</h3>
+                    <p>В этом уроке вы узнаете, как правильно приветствовать людей на английском языке в различных ситуациях.</p>
+                    
+                    <div class="vocabulary">
+                        <h4>Основные фразы:</h4>
+                        <div class="word-list">
+                            <div class="word-item">
+                                <strong>Hello</strong> - Здравствуйте / Привет
+                            </div>
+                            <div class="word-item">
+                                <strong>Good morning</strong> - Доброе утро
+                            </div>
+                            <div class="word-item">
+                                <strong>Good afternoon</strong> - Добрый день
+                            </div>
+                            <div class="word-item">
+                                <strong>Good evening</strong> - Добрый вечер
+                            </div>
+                            <div class="word-item">
+                                <strong>How are you?</strong> - Как дела?
+                            </div>
+                            <div class="word-item">
+                                <strong>I'm fine, thank you</strong> - У меня всё хорошо, спасибо
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <h4>Проверьте свои знания:</h4>
+                        <p>Как будет "Доброе утро" на английском?</p>
+                        <div class="exercise-options">
+                            <div class="option" data-correct="false">Hello</div>
+                            <div class="option" data-correct="true">Good morning</div>
+                            <div class="option" data-correct="false">Good afternoon</div>
+                            <div class="option" data-correct="false">How are you?</div>
+                        </div>
+                        <div class="result"></div>
+                        <button class="btn check-answer">Проверить ответ</button>
+                    </div>
+                </div>
+                
+                <div class="lesson-content" id="lesson2">
+                    <h3>Члены семьи на английском</h3>
+                    <p>В этом уроке вы выучите названия членов семьи и родственников на английском языке.</p>
+                    
+                    <div class="vocabulary">
+                        <h4>Слова по теме:</h4>
+                        <div class="word-list">
+                            <div class="word-item">
+                                <strong>Mother / Mum</strong> - Мать / Мама
+                            </div>
+                            <div class="word-item">
+                                <strong>Father / Dad</strong> - Отец / Папа
+                            </div>
+                            <div class="word-item">
+                                <strong>Sister</strong> - Сестра
+                            </div>
+                            <div class="word-item">
+                                <strong>Brother</strong> - Брат
+                            </div>
+                            <div class="word-item">
+                                <strong>Grandmother</strong> - Бабушка
+                            </div>
+                            <div class="word-item">
+                                <strong>Grandfather</strong> - Дедушка
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <h4>Проверьте свои знания:</h4>
+                        <p>Как будет "Брат" на английском?</p>
+                        <div class="exercise-options">
+                            <div class="option" data-correct="false">Sister</div>
+                            <div class="option" data-correct="false">Mother</div>
+                            <div class="option" data-correct="true">Brother</div>
+                            <div class="option" data-correct="false">Father</div>
+                        </div>
+                        <div class="result"></div>
+                        <button class="btn check-answer">Проверить ответ</button>
+                    </div>
+                </div>
+                
+                <div class="lesson-content" id="lesson3">
+                    <h3>Еда и напитки на английском</h3>
+                    <p>В этом уроке вы выучите названия популярных продуктов питания и напитков на английском языке.</p>
+                    
+                    <div class="vocabulary">
+                        <h4>Слова по теме:</h4>
+                        <div class="word-list">
+                            <div class="word-item">
+                                <strong>Apple</strong> - Яблоко
+                            </div>
+                            <div class="word-item">
+                                <strong>Bread</strong> - Хлеб
+                            </div>
+                            <div class="word-item">
+                                <strong>Water</strong> - Вода
+                            </div>
+                            <div class="word-item">
+                                <strong>Milk</strong> - Молоко
+                            </div>
+                            <div class="word-item">
+                                <strong>Cheese</strong> - Сыр
+                            </div>
+                            <div class="word-item">
+                                <strong>Meat</strong> - Мясо
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <h4>Проверьте свои знания:</h4>
+                        <p>Как будет "Хлеб" на английском?</p>
+                        <div class="exercise-options">
+                            <div class="option" data-correct="false">Apple</div>
+                            <div class="option" data-correct="true">Bread</div>
+                            <div class="option" data-correct="false">Water</div>
+                            <div class="option" data-correct="false">Cheese</div>
+                        </div>
+                        <div class="result"></div>
+                        <button class="btn check-answer">Проверить ответ</button>
+                    </div>
+                </div>
+            </div>
+            
+            <h2 class="section-title" id="progress">Ваш прогресс</h2>
+            
+            <div class="lesson-container">
+                <h3>Прогресс изучения</h3>
+                <p>Вы завершили <span id="completed-lessons">1</span> из 3 уроков</p>
+                
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <p id="progress-text">33% завершено</p>
+                </div>
+                
+                <button class="btn" id="mark-complete">Отметить урок как завершенный</button>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <p>Английский самостоятельно &copy; 2023</p>
+            <p>Образовательный проект для изучения английского языка с нуля</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Переключение между уроками
+        const lessonTabs = document.querySelectorAll('.lesson-tab');
+        const lessonContents = document.querySelectorAll('.lesson-content');
+        
+        lessonTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.getAttribute('data-tab');
+                
+                // Убираем активный класс со всех вкладок и контента
+                lessonTabs.forEach(t => t.classList.remove('active'));
+                lessonContents.forEach(content => content.classList.remove('active'));
+                
+                // Добавляем активный класс на выбранную вкладку и контент
+                tab.classList.add('active');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // Проверка ответов в упражнениях
+        const checkAnswerButtons = document.querySelectorAll('.check-answer');
+        const options = document.querySelectorAll('.option');
+        
+        checkAnswerButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const exercise = this.closest('.exercise');
+                const options = exercise.querySelectorAll('.option');
+                const result = exercise.querySelector('.result');
+                
+                let answered = false;
+                let correct = false;
+                
+                options.forEach(option => {
+                    if (option.classList.contains('selected')) {
+                        answered = true;
+                        if (option.getAttribute('data-correct') === 'true') {
+                            correct = true;
+                            option.classList.add('correct');
+                        } else {
+                            option.classList.add('incorrect');
+                            // Показываем правильный ответ
+                            options.forEach(opt => {
+                                if (opt.getAttribute('data-correct') === 'true') {
+                                    opt.classList.add('correct');
+                                }
+                            });
+                        }
+                    }
+                });
+                
+                if (!answered) {
+                    result.textContent = 'Пожалуйста, выберите ответ';
+                    result.className = 'result incorrect';
+                    return;
+                }
+                
+                if (correct) {
+                    result.textContent = 'Правильно! Отличная работа!';
+                    result.className = 'result correct';
+                } else {
+                    result.textContent = 'Неправильно. Попробуйте еще раз!';
+                    result.className = 'result incorrect';
+                }
+            });
+        });
+        
+        // Выбор варианта ответа
+        options.forEach(option => {
+            option.addEventListener('click', function() {
+                // Сбрасываем выделение всех вариантов в этом упражнении
+                const exerciseOptions = this.closest('.exercise').querySelectorAll('.option');
+                exerciseOptions.forEach(opt => {
+                    opt.classList.remove('selected', 'correct', 'incorrect');
+                });
+                
+                // Выделяем выбранный вариант
+                this.classList.add('selected');
+            });
+        });
+        
+        // Отслеживание прогресса
+        const progressFill = document.getElementById('progress-fill');
+        const progressText = document.getElementById('progress-text');
+        const completedLessonsElement = document.getElementById('completed-lessons');
+        const markCompleteButton = document.getElementById('mark-complete');
+        
+        let completedLessons = 1;
+        const totalLessons = 3;
+        
+        function updateProgress() {
+            const progress = Math.round((completedLessons / totalLessons) * 100);
+            progressFill.style.width = `${progress}%`;
+            progressText.textContent = `${progress}% завершено`;
+            completedLessonsElement.textContent = completedLessons;
+        }
+        
+        markCompleteButton.addEventListener('click', function() {
+            const activeTab = document.querySelector('.lesson-tab.active').getAttribute('data-tab');
+            
+            // Проверяем, не завершен ли уже этот урок
+            if (!localStorage.getItem(activeTab)) {
+                localStorage.setItem(activeTab, 'completed');
+                completedLessons++;
+                updateProgress();
+                
+                // В реальном приложении здесь была бы логика сохранения на сервере
+                alert('Урок отмечен как завершенный! Продолжайте в том же духе!');
+            } else {
+                alert('Этот урок уже отмечен как завершенный.');
+            }
+        });
+        
+        // Проверяем, какие уроки уже завершены
+        function checkCompletedLessons() {
+            let completed = 0;
+            ['lesson1', 'lesson2', 'lesson3'].forEach(lesson => {
+                if (localStorage.getItem(lesson)) {
+                    completed++;
+                }
+            });
+            completedLessons = completed || 1; // Если ни один не завершен, показываем 1 для демо
+            updateProgress();
+        }
+        
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            checkCompletedLessons();
+            updateProgress();
+        });
+    </script>
+</body>
+</html>
